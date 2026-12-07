@@ -22,6 +22,7 @@ handoffs:
     prompt: "Shared Capability and Reference Analysis has been reviewed and accepted."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 
 <!--

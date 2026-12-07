@@ -22,6 +22,7 @@ handoffs:
     prompt: "AgentTeams Integration has been reviewed and accepted."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 
 <!--

@@ -22,6 +22,7 @@ handoffs:
     prompt: "Abstract Team Synthesis has been reviewed and accepted."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 
 <!--
