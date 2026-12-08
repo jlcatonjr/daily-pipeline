@@ -1,5 +1,7 @@
 {
-  "authorized_managers": ["infrastructure-management"],
+  "authorized_managers": [
+    "infrastructure-management"
+  ],
   "$schema": "../agentteams/schemas/project-description.schema.json",
   "project_name": "daily-pipeline",
   "project_goal": "Build and run a standalone daily pipeline that ingests multiple agent teams, detects shared capabilities and references, synthesizes an abstract team, and prepares AgentTeams integration update requests for create/update workflows.",
@@ -13,7 +15,6 @@
   "primary_output_dir": "daily_pipeline/",
   "build_output_dir": "tmp/daily-pipeline/",
   "figures_dir": "docs/figures/",
-  "existing_project_path": "/Users/jamescaton/githubrepositories/daily-pipeline",
   "agents_output_dir": ".github/agents/",
   "authority_sources": [
     {
@@ -49,7 +50,9 @@
       "name": "Python",
       "version": "3.11",
       "category": "language",
-      "config_files": ["pyproject.toml"],
+      "config_files": [
+        "pyproject.toml"
+      ],
       "needs_specialist_agent": true,
       "docs_url": "https://docs.python.org/3.11/",
       "api_surface": "argparse, dataclasses, pathlib, json",
@@ -59,7 +62,9 @@
       "name": "pytest",
       "version": "8",
       "category": "library",
-      "config_files": ["tests/"],
+      "config_files": [
+        "tests/"
+      ],
       "needs_specialist_agent": false,
       "docs_url": "https://docs.pytest.org/",
       "api_surface": "test discovery, fixtures, assertions",
@@ -85,46 +90,112 @@
       "name": "Team Ingestion",
       "output_file": "ingest/loader.py",
       "description": "Load selected source teams into normalized internal models.",
-      "sections": ["load-team-file", "load-teams"],
-      "quality_criteria": ["invalid team files are detectable", "ingestion output is deterministic"],
-      "tools": ["Python"]
+      "sections": [
+        "load-team-file",
+        "load-teams"
+      ],
+      "quality_criteria": [
+        "invalid team files are detectable",
+        "ingestion output is deterministic"
+      ],
+      "tools": [
+        "Python"
+      ]
     },
     {
       "slug": "analysis",
       "name": "Shared Capability and Reference Analysis",
       "output_file": "analysis/",
       "description": "Compute shared capabilities and references across selected teams.",
-      "sections": ["capability-normalization", "shared-capability-scan", "shared-reference-scan"],
-      "quality_criteria": ["confidence values are emitted", "thresholds are configurable"],
-      "tools": ["Python"]
+      "sections": [
+        "capability-normalization",
+        "shared-capability-scan",
+        "shared-reference-scan"
+      ],
+      "quality_criteria": [
+        "confidence values are emitted",
+        "thresholds are configurable"
+      ],
+      "tools": [
+        "Python"
+      ]
     },
     {
       "slug": "abstraction",
       "name": "Abstract Team Synthesis",
       "output_file": "abstraction/synthesizer.py",
       "description": "Create abstract team outputs with source-team mapping and provenance.",
-      "sections": ["mapping", "provenance", "abstract-output"],
-      "quality_criteria": ["every abstract capability has provenance", "mapping is serializable"],
-      "tools": ["Python"]
+      "sections": [
+        "mapping",
+        "provenance",
+        "abstract-output"
+      ],
+      "quality_criteria": [
+        "every abstract capability has provenance",
+        "mapping is serializable"
+      ],
+      "tools": [
+        "Python"
+      ]
     },
     {
       "slug": "integration",
       "name": "AgentTeams Integration",
       "output_file": "integration/agentteams.py",
       "description": "Prepare create/update integration payloads for AgentTeams workflows.",
-      "sections": ["payload-build", "payload-write"],
-      "quality_criteria": ["no private imports", "payload includes constraints and provenance"],
-      "tools": ["Python"]
+      "sections": [
+        "payload-build",
+        "payload-write"
+      ],
+      "quality_criteria": [
+        "no private imports",
+        "payload includes constraints and provenance"
+      ],
+      "tools": [
+        "Python"
+      ]
     },
     {
       "slug": "reporting",
       "name": "Run Reporting",
       "output_file": "reporting/writer.py",
       "description": "Emit per-stage JSON and consolidated markdown reports.",
-      "sections": ["stage-report", "consolidated-report"],
-      "quality_criteria": ["all stages are reportable", "degraded-mode matrix is included"],
-      "tools": ["Python", "pytest"]
+      "sections": [
+        "stage-report",
+        "consolidated-report"
+      ],
+      "quality_criteria": [
+        "all stages are reportable",
+        "degraded-mode matrix is included"
+      ],
+      "tools": [
+        "Python",
+        "pytest"
+      ]
     }
   ],
-  "conversion_pipeline": "n/a"
+  "conversion_pipeline": "n/a",
+  "project_rules_source": ".claude/CLAUDE.md",
+  "pr_management": true,
+  "github_management": true,
+  "enforce_decision_signing": true,
+  "goose_tool_scoping": "grant",
+  "coordination_protocol": {
+    "coordination_dir": "references/cross-orchestrator-requests",
+    "queue_mode": "bilateral",
+    "poll_interval_seconds": 15,
+    "max_poll_iterations": 20,
+    "bus_dir": "~/.agentteams/bus",
+    "event_log_format": "jsonl",
+    "archive_on_terminal": true
+  },
+  "post_production_audit": {
+    "trigger_contract_version": "v1",
+    "bulk_mutation_threshold": 10,
+    "duplicate_cluster_cap": 20,
+    "audit_slug": "post-production-audit"
+  },
+  "vulnerability_scanning": {
+    "level": "scan"
+  }
 }

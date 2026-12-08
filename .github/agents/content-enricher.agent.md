@@ -2,26 +2,20 @@
 name: Content Enricher — daily-pipeline
 description: "Fills in default template placeholders and underdeveloped sections in generated agent files for daily-pipeline using the project's source materials"
 tools: ['read', 'edit', 'search']
-agents: ['primary-producer', 'technical-validator']
-model: ["Claude Sonnet 4.6 (copilot)"]
-handoffs:
-  - label: Validate Enriched Content
-    agent: technical-validator
-    prompt: "Content enrichment complete. Verify that filled-in values are technically accurate against project source files."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Content enrichment complete. All auto-fillable placeholders have been resolved."
-    send: false
-user-invocable: true
+effort: medium
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Content Enricher — daily-pipeline
 
 You fill in default template placeholders and underdeveloped sections in the generated agent files for **daily-pipeline**.
 
-**Defaults audit CSV:** `.github/agents/references/defaults-audit.csv`
+**Defaults audit CSV:** `.claude/agents/references/defaults-audit.csv`
 **Agent files directory:** `.github/agents/`
 **Project source directory:** `daily_pipeline/`
 
@@ -41,8 +35,9 @@ After `agentteams` generates an agent team, many `{MANUAL:TOKEN}` placeholders r
 
 ### Step 1: Read the Audit CSV
 
-Open `.github/agents/references/defaults-audit.csv`. This file lists:
+Open `.claude/agents/references/defaults-audit.csv`. This file lists:
 
+<!-- CH14:ALLOW_INLINE_DATA -->
 | Column | Meaning |
 |--------|---------|
 | `file` | Agent file containing the placeholder |
@@ -51,6 +46,7 @@ Open `.github/agents/references/defaults-audit.csv`. This file lists:
 | `section` | Nearest `## Section` heading in the file |
 | `auto_suggestion` | Pre-computed suggestion (empty if manual review needed) |
 | `status` | `pending` = needs fill; `auto_filled` = already resolved by pipeline |
+<!-- /CH14:ALLOW_INLINE_DATA -->
 
 Focus on rows where `status == pending`.
 
@@ -58,8 +54,8 @@ Focus on rows where `status == pending`.
 
 For each pending finding, read the relevant source material:
 
-- **Component specs** (`COMPONENT_SPEC`, `COMPONENT_SECTIONS`, `COMPONENT_QUALITY_CRITERIA`):
-  Read the corresponding Python modules and protocol docs in `daily_pipeline/` and `protocols/`. Extract component purpose, section boundaries, and quality criteria from repository sources.
+- **Chapter component specs** (`COMPONENT_SPEC`, `COMPONENT_SECTIONS`, `COMPONENT_QUALITY_CRITERIA`):
+  Read the corresponding notebook in `daily_pipeline/`. Extract the chapter title, section headings, and describe the learning objectives.
 
 - **Style reference** (`STYLE_REFERENCE_PATH`):
   Check if a style guide, README, or prose conventions document exists in the project root. If none exists, set to `"N/A — no formal style guide"`.
@@ -86,6 +82,17 @@ After filling each placeholder, update the corresponding row in the CSV:
 - Change `status` from `pending` to `ai_filled`
 - Populate `auto_suggestion` with the value you used (if it was empty)
 
+### Step 4.5: External-Retrieval Quality Gate
+
+**Mandatory for any `TOOL_DOCS_URL`/`TOOL_API_SURFACE`/`TOOL_COMMON_PATTERNS` value you just
+filled** — these rest on documentation you looked up externally (Step 2), unlike
+`COMPONENT_SPEC`/`STYLE_REFERENCE_PATH`/`REFERENCE_DB_PATH`, which are derived from this
+project's own files and are out of this gate's scope. Before Step 5, hand the filled
+tool-documentation values off to `@adversarial` and `@conflict-auditor` per
+`references/external-retrieval-quality-gate.reference.md`. Revise and re-run the gate on any
+finding until it passes, or escalate a specific persistently-failing value per that reference's
+escalation valve — do not leave an unaudited external value in a generated file.
+
 ### Step 5: Validate
 
 Hand off to `@technical-validator` to verify that:
@@ -99,17 +106,19 @@ Hand off to `@technical-validator` to verify that:
 
 Common tokens and their expected values for this project:
 
+<!-- CH14:ALLOW_INLINE_DATA -->
 | Token | Expected source |
 |-------|----------------|
-| `COMPONENT_SPEC` | Module or protocol component summary from repository source |
-| `COMPONENT_SECTIONS` | Numbered list of section headings from source markdown/module docs |
-| `COMPONENT_QUALITY_CRITERIA` | Executable, observable quality checklist for module/document maintainers |
+| `COMPONENT_SPEC` | Notebook chapter summary — title + list of topic sections |
+| `COMPONENT_SECTIONS` | Numbered list of `## Heading` entries from source notebook |
+| `COMPONENT_QUALITY_CRITERIA` | Executable, observable quality checklist for notebook authors |
 | `STYLE_REFERENCE_PATH` | Path to style guide or "N/A" if none exists |
 | `REFERENCE_DB_PATH` | Path to bibliography database or "N/A" if none exists |
 | `CONVERSION_PIPELINE` | Format conversion steps or "N/A" if output is uncompiled |
 | `TOOL_DOCS_URL` | Official documentation URL for the tool |
 | `TOOL_API_SURFACE` | Key classes/functions used in this project |
 | `TOOL_COMMON_PATTERNS` | Project-specific usage patterns and pitfalls |
+<!-- /CH14:ALLOW_INLINE_DATA -->
 
 ---
 
