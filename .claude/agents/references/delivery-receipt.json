@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-07T23:31:11Z",
+  "project_name": "daily-pipeline",
+  "framework": "claude",
+  "manifest_fingerprint": "bb00d0c6106c2f4a",
+  "fingerprint_algo_version": 1,
+  "output_dir": ".claude/agents",
+  "agentteams_version": "1.4.0"
+}

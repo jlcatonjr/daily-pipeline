@@ -1,0 +1,967 @@
+{
+  "schema_version": "1.5",
+  "agentteams_version": "1.4.0",
+  "agentteams_source": {
+    "kind": "vcs-pin",
+    "commit": "71b8379020e276cf9600c9a7d3255b5ec1985fa4",
+    "branch": null,
+    "dirty": false,
+    "on_remote": null
+  },
+  "generated_at": "2026-12-07T23:31:54.956052+00:00",
+  "project_name": "daily-pipeline",
+  "framework": "antigravity",
+  "project_type": "software",
+  "archetypes": [
+    "primary-producer",
+    "quality-auditor",
+    "technical-validator",
+    "reference-manager",
+    "output-compiler",
+    "tool-specific",
+    "pr-manager",
+    "pr-notifier",
+    "devops-bloat"
+  ],
+  "components": [
+    "ingest",
+    "analysis",
+    "abstraction",
+    "integration",
+    "reporting"
+  ],
+  "files_written": [],
+  "manual_required": 0,
+  "template_hashes": {
+    "universal/orchestrator.template.md": "e14cd517443470e1",
+    "universal/navigator.template.md": "6c9bb249108d693a",
+    "universal/security.template.md": "8df94467d087fc0c",
+    "universal/code-hygiene.template.md": "d0aec8bc4ecdddf6",
+    "universal/adversarial.template.md": "0c7b7cb909b089a0",
+    "universal/conflict-auditor.template.md": "4c726ff10e0ca2ec",
+    "universal/conflict-resolution.template.md": "88624f165b7992e7",
+    "universal/cleanup.template.md": "5d0a10ff9d951e62",
+    "universal/agent-updater.template.md": "580b5f8bd96376c9",
+    "universal/agent-refactor.template.md": "35ce51df238c686a",
+    "universal/repo-liaison.template.md": "70331bea47521df8",
+    "universal/git-operations.template.md": "13410f620be776a1",
+    "domain/work-summarizer.template.md": "79b018671f6cf006",
+    "domain/primary-producer.template.md": "278ed220891ba707",
+    "domain/quality-auditor.template.md": "3dd911ae905e8b28",
+    "domain/technical-validator.template.md": "0c8c489fb67c5891",
+    "domain/reference-manager.template.md": "299f437acd33eff9",
+    "domain/output-compiler.template.md": "7ec6b1533cae4aaf",
+    "domain/pr-manager.template.md": "514f38e91f12e7b6",
+    "domain/pr-notifier.template.md": "badbfa461226ecbe",
+    "domain/devops-bloat.template.md": "ebb53b43f79f9322",
+    "domain/tool-specific.doc.template.md": "d64a53ebf12e6547",
+    "domain/tool-reference.template.md": "82ac08315bbb33b2",
+    "domain/code-hygiene-rules-reference.template.md": "194647564bcac66f",
+    "domain/unix-philosophy-mapping-reference.template.md": "33640adc796d11bc",
+    "universal/security-vulnerability-watch.reference.template.md": "269cdacb3d94fdfa",
+    "universal/security-vulnerability-watch.json.template": "ebcec1b04ad46caa",
+    "universal/security-linux-hardening.reference.template.md": "4845cf83b84615f4",
+    "universal/security-macos-hardening.reference.template.md": "78fd2835ec2d8869",
+    "universal/security-windows-hardening.reference.template.md": "5885668f48e4c295",
+    "universal/orchestrator-workflows.reference.template.md": "2365a75c6fa30d24",
+    "universal/security-rules-detail.reference.template.md": "435eb6ce7f20b2f1",
+    "universal/security-infrastructure-layers.reference.template.md": "a8c241fdfac16f2b",
+    "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
+    "universal/framework-watch.reference.template.md": "ca23bcc73afc2e2a",
+    "universal/adjacent-repos.reference.template.md": "3c6022a8f46f28c1",
+    "universal/cross-agent-coordination.reference.template.md": "3ef5e2c58a4541bd",
+    "universal/handoff-request.template.md": "abb7061efa305640",
+    "universal/github-workflows-merge.reference.template.md": "ae42a053c497c1c6",
+    "universal/branch-lifecycle.reference.template.md": "49d996d0d76b3fe7",
+    "universal/work-summary-spec.reference.template.md": "d29ca7e680ad715d",
+    "universal/work-summary-tooling.reference.template.md": "62e643b1a9711af6",
+    "universal/work-summary-backfill.reference.template.md": "ea243f7ef78d5285",
+    "universal/work-summary-trigger-catalog.reference.template.md": "be3e20a81261021e",
+    "universal/parallelization.reference.template.md": "78f72317d7ff23c0",
+    "universal/net-benefit-prioritization.reference.template.md": "3efda0f5b8bb62b8",
+    "universal/script-consolidation.reference.template.md": "cb4205d772d5ca45",
+    "universal/sandbox-handoff.reference.template.md": "8dc199102c40bde1",
+    "universal/api-impact.reference.template.md": "b58b68a0cd1ff366",
+    "universal/operator-decision.reference.template.md": "690c03f3295acf19",
+    "universal/instruction-authority.reference.template.md": "eee7b900999f21f5",
+    "universal/orchestrator-spawn-authority.reference.template.md": "8cfcefbde7fcdcf7",
+    "universal/redteam-methodology.reference.template.md": "d1b709197363f8a7",
+    "universal/retrospective-remediation.reference.template.md": "1965ac5f52cf72f0",
+    "universal/cli-tool-discovery.reference.template.md": "203004e771c8b2fd",
+    "universal/skill-generation.reference.template.md": "aeeeae14ffef45ff",
+    "universal/external-retrieval-quality-gate.reference.template.md": "3922b0a2e99e75a3",
+    "universal/devops-bloat.reference.template.md": "0379b328e4e737f0",
+    "workstream-expert.template.md": "19e099ff5eaf447b",
+    "copilot-instructions.template.md": "2cb7d7191f4e6090",
+    "domain/content-enricher.template.md": "5395c3a1e385d1c5"
+  },
+  "output_files_map": [
+    {
+      "path": "orchestrator.agent.md",
+      "template": "universal/orchestrator.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "navigator.agent.md",
+      "template": "universal/navigator.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "security.agent.md",
+      "template": "universal/security.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "code-hygiene.agent.md",
+      "template": "universal/code-hygiene.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "adversarial.agent.md",
+      "template": "universal/adversarial.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "conflict-auditor.agent.md",
+      "template": "universal/conflict-auditor.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "conflict-resolution.agent.md",
+      "template": "universal/conflict-resolution.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "cleanup.agent.md",
+      "template": "universal/cleanup.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "agent-updater.agent.md",
+      "template": "universal/agent-updater.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "agent-refactor.agent.md",
+      "template": "universal/agent-refactor.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "repo-liaison.agent.md",
+      "template": "universal/repo-liaison.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "git-operations.agent.md",
+      "template": "universal/git-operations.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "work-summarizer.agent.md",
+      "template": "domain/work-summarizer.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "primary-producer.agent.md",
+      "template": "domain/primary-producer.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "quality-auditor.agent.md",
+      "template": "domain/quality-auditor.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "technical-validator.agent.md",
+      "template": "domain/technical-validator.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "reference-manager.agent.md",
+      "template": "domain/reference-manager.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "output-compiler.agent.md",
+      "template": "domain/output-compiler.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "tool-specific.agent.md",
+      "template": "domain/tool-specific.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "pr-manager.agent.md",
+      "template": "domain/pr-manager.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "pr-notifier.agent.md",
+      "template": "domain/pr-notifier.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "devops-bloat.agent.md",
+      "template": "domain/devops-bloat.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "../skills/tool-python/SKILL.md",
+      "template": "domain/tool-language.doc.template.md",
+      "fallback_template": "domain/tool-specific.doc.template.md",
+      "type": "skill",
+      "component_slug": null,
+      "tool_slug": "tool-python"
+    },
+    {
+      "path": "references/ref-pytest-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-pytest"
+    },
+    {
+      "path": "references/code-hygiene-rules.reference.md",
+      "template": "domain/code-hygiene-rules-reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/unix-philosophy-mapping.reference.md",
+      "template": "domain/unix-philosophy-mapping-reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-vulnerability-watch.reference.md",
+      "template": "universal/security-vulnerability-watch.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-vulnerability-watch.json",
+      "template": "universal/security-vulnerability-watch.json.template",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-linux-hardening.reference.md",
+      "template": "universal/security-linux-hardening.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-macos-hardening.reference.md",
+      "template": "universal/security-macos-hardening.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-windows-hardening.reference.md",
+      "template": "universal/security-windows-hardening.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/orchestrator-workflows.reference.md",
+      "template": "universal/orchestrator-workflows.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-rules-detail.reference.md",
+      "template": "universal/security-rules-detail.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-infrastructure-layers.reference.md",
+      "template": "universal/security-infrastructure-layers.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/ai-bad-habits-watch.reference.md",
+      "template": "universal/ai-bad-habits-watch.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/framework-watch.reference.md",
+      "template": "universal/framework-watch.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/adjacent-repos.md",
+      "template": "universal/adjacent-repos.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/cross-agent-coordination.reference.md",
+      "template": "universal/cross-agent-coordination.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/handoff-request.template.md",
+      "template": "universal/handoff-request.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/github-workflows-merge.reference.md",
+      "template": "universal/github-workflows-merge.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/branch-lifecycle.reference.md",
+      "template": "universal/branch-lifecycle.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-spec.reference.md",
+      "template": "universal/work-summary-spec.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-tooling.reference.md",
+      "template": "universal/work-summary-tooling.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-backfill.reference.md",
+      "template": "universal/work-summary-backfill.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-trigger-catalog.reference.md",
+      "template": "universal/work-summary-trigger-catalog.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/parallelization.reference.md",
+      "template": "universal/parallelization.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/net-benefit-prioritization.reference.md",
+      "template": "universal/net-benefit-prioritization.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/script-consolidation.reference.md",
+      "template": "universal/script-consolidation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/sandbox-handoff.reference.md",
+      "template": "universal/sandbox-handoff.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/api-impact.reference.md",
+      "template": "universal/api-impact.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/operator-decision.reference.md",
+      "template": "universal/operator-decision.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/instruction-authority.reference.md",
+      "template": "universal/instruction-authority.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/orchestrator-spawn-authority.reference.md",
+      "template": "universal/orchestrator-spawn-authority.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/redteam-methodology.reference.md",
+      "template": "universal/redteam-methodology.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/retrospective-remediation.reference.md",
+      "template": "universal/retrospective-remediation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/cli-tool-discovery.reference.md",
+      "template": "universal/cli-tool-discovery.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/skill-generation.reference.md",
+      "template": "universal/skill-generation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/external-retrieval-quality-gate.reference.md",
+      "template": "universal/external-retrieval-quality-gate.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/devops-bloat.reference.md",
+      "template": "universal/devops-bloat.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "ingest-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ingest"
+    },
+    {
+      "path": "analysis-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "analysis"
+    },
+    {
+      "path": "abstraction-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "abstraction"
+    },
+    {
+      "path": "integration-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "integration"
+    },
+    {
+      "path": "reporting-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "reporting"
+    },
+    {
+      "path": "../copilot-instructions.md",
+      "template": "copilot-instructions.template.md",
+      "type": "instructions",
+      "component_slug": null
+    },
+    {
+      "path": "SETUP-REQUIRED.md",
+      "template": "",
+      "type": "setup-required",
+      "component_slug": null
+    },
+    {
+      "path": "references/pipeline-graph.md",
+      "template": "",
+      "type": "graph",
+      "component_slug": null
+    },
+    {
+      "path": "references/pipeline-graph.svg",
+      "template": "",
+      "type": "graph-svg",
+      "component_slug": null
+    },
+    {
+      "path": "references/pipeline-handoffs.svg",
+      "template": "",
+      "type": "graph-svg",
+      "component_slug": null
+    },
+    {
+      "path": "content-enricher.agent.md",
+      "template": "domain/content-enricher.template.md",
+      "type": "agent",
+      "component_slug": null
+    }
+  ],
+  "agent_slug_list": [
+    "orchestrator",
+    "navigator",
+    "security",
+    "code-hygiene",
+    "adversarial",
+    "conflict-auditor",
+    "conflict-resolution",
+    "cleanup",
+    "agent-updater",
+    "agent-refactor",
+    "repo-liaison",
+    "git-operations",
+    "work-summarizer",
+    "primary-producer",
+    "quality-auditor",
+    "technical-validator",
+    "reference-manager",
+    "output-compiler",
+    "tool-specific",
+    "pr-manager",
+    "pr-notifier",
+    "devops-bloat",
+    "ingest-expert",
+    "analysis-expert",
+    "abstraction-expert",
+    "integration-expert",
+    "reporting-expert"
+  ],
+  "governance_agents": [
+    "navigator",
+    "security",
+    "code-hygiene",
+    "adversarial",
+    "conflict-auditor",
+    "conflict-resolution",
+    "cleanup",
+    "agent-updater",
+    "agent-refactor",
+    "repo-liaison",
+    "git-operations"
+  ],
+  "manifest_fingerprint": "d9525df89bb0fb6d",
+  "fingerprint_algo_version": 1,
+  "file_hashes": {
+    "references/security-vulnerability-watch.json": "0be6181205c08dce",
+    "../skills/tool-python/SKILL.md": "7ed1593151cecbb5",
+    "references/security-vulnerability-watch.reference.md": "86128c72e767a966",
+    "references/runtime-handoffs.json": "ad230d334b59e8b9",
+    "orchestrator.md": "666dae9a27ab2fc4",
+    "navigator.md": "1a15d8238aa0eb47",
+    "security.md": "66f75c5d7b0c51f4",
+    "code-hygiene.md": "51999b801d437ac3",
+    "adversarial.md": "1e4e01ca910f6bb0",
+    "conflict-auditor.md": "3da7ac1ee8be3c7d",
+    "conflict-resolution.md": "ce47a2042dfdbdd3",
+    "cleanup.md": "6707217bb492ee96",
+    "agent-updater.md": "0ad0757fe80f69e1",
+    "agent-refactor.md": "c07429f8c85a75e4",
+    "repo-liaison.md": "a9e63dad21337388",
+    "git-operations.md": "71af61e14cf3db3d",
+    "work-summarizer.md": "c8fd3467df8d0472",
+    "primary-producer.md": "c6854b812b451ace",
+    "quality-auditor.md": "15b14eed05b53ca1",
+    "technical-validator.md": "cce241b729619d99",
+    "reference-manager.md": "41f82675d7443e97",
+    "output-compiler.md": "3d93bb23324a055a",
+    "references/ref-pytest-reference.md": "38b0ffba6ebadf82",
+    "references/github-workflows-merge.reference.md": "ae038bc226594b58",
+    "references/work-summary-spec.reference.md": "96232231a1f7c6be",
+    "references/work-summary-tooling.reference.md": "f3656972717153a9",
+    "references/work-summary-backfill.reference.md": "85beab8b71a940f2",
+    "references/parallelization.reference.md": "64bb176fc4d2e99f",
+    "references/instruction-authority.reference.md": "96493ccf5575e239",
+    "references/retrospective-remediation.reference.md": "1a47fc3c2a5544ef",
+    "references/cli-tool-discovery.reference.md": "c26106b7fa028d19",
+    "references/skill-generation.reference.md": "7e7e808e4452e215",
+    "references/external-retrieval-quality-gate.reference.md": "499ecf97122cb7f0",
+    "ingest-expert.md": "7f399d492d070a75",
+    "analysis-expert.md": "0719a119a8f1a280",
+    "abstraction-expert.md": "3c028be30233658d",
+    "integration-expert.md": "e97f1f5d002b7931",
+    "reporting-expert.md": "2e2d33c749569569",
+    "../../AGENTS.md": "0e16191e4f5c61e6",
+    "SETUP-REQUIRED.md": "d55c1be77e2d7ba1",
+    "content-enricher.md": "f74283e409c71a63",
+    "references/pipeline-graph.md": "d9cd1a654378ce2f"
+  },
+  "front_matter_baseline": {
+    "orchestrator.md": {
+      "name": "orchestrator",
+      "description": "\"Orchestrator \u2014 daily-pipeline (orchestrator)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file\n  - run_command\n  - invoke_subagent",
+      "mainAgent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "navigator.md": {
+      "name": "navigator",
+      "description": "\"Navigator \u2014 daily-pipeline (navigator)\"",
+      "tools": "\n  - read_file\n  - run_command",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "security.md": {
+      "name": "security",
+      "description": "\"Security \u2014 daily-pipeline (security)\"",
+      "tools": "\n  - read_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "code-hygiene.md": {
+      "name": "code-hygiene",
+      "description": "\"Code Hygiene \u2014 daily-pipeline (code-hygiene)\"",
+      "tools": "\n  - read_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "adversarial.md": {
+      "name": "adversarial",
+      "description": "\"Adversarial \u2014 daily-pipeline (adversarial)\"",
+      "tools": "\n  - read_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "conflict-auditor.md": {
+      "name": "conflict-auditor",
+      "description": "\"Conflict Auditor \u2014 daily-pipeline (conflict-auditor)\"",
+      "tools": "\n  - read_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "conflict-resolution.md": {
+      "name": "conflict-resolution",
+      "description": "\"Conflict Resolution \u2014 daily-pipeline (conflict-resolution)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "cleanup.md": {
+      "name": "cleanup",
+      "description": "\"Cleanup \u2014 daily-pipeline (cleanup)\"",
+      "tools": "\n  - edit_file\n  - write_file\n  - read_file\n  - run_command",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "agent-updater.md": {
+      "name": "agent-updater",
+      "description": "\"Agent Updater \u2014 daily-pipeline (agent-updater)\"",
+      "tools": "\n  - edit_file\n  - write_file\n  - read_file\n  - run_command\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "agent-refactor.md": {
+      "name": "agent-refactor",
+      "description": "\"Agent Refactor \u2014 daily-pipeline (agent-refactor)\"",
+      "tools": "\n  - edit_file\n  - write_file\n  - read_file\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "repo-liaison.md": {
+      "name": "repo-liaison",
+      "description": "\"Repo Liaison \u2014 daily-pipeline (repo-liaison)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file\n  - run_command\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "git-operations.md": {
+      "name": "git-operations",
+      "description": "\"Git Operations \u2014 daily-pipeline (git-operations)\"",
+      "tools": "\n  - read_file\n  - run_command",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "work-summarizer.md": {
+      "name": "work-summarizer",
+      "description": "\"Work Summarizer \u2014 daily-pipeline (work-summarizer)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file\n  - run_command\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "primary-producer.md": {
+      "name": "primary-producer",
+      "description": "\"Primary Producer \u2014 daily-pipeline (primary-producer)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "quality-auditor.md": {
+      "name": "quality-auditor",
+      "description": "\"Quality Auditor \u2014 daily-pipeline (quality-auditor)\"",
+      "tools": "\n  - read_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "technical-validator.md": {
+      "name": "technical-validator",
+      "description": "\"Technical Validator \u2014 daily-pipeline (technical-validator)\"",
+      "tools": "\n  - read_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "reference-manager.md": {
+      "name": "reference-manager",
+      "description": "\"Reference Manager \u2014 daily-pipeline (reference-manager)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "output-compiler.md": {
+      "name": "output-compiler",
+      "description": "\"Output Compiler \u2014 daily-pipeline (output-compiler)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file\n  - run_command",
+      "subagent": "true",
+      "commandExecutionPolicy": "sandbox"
+    },
+    "ingest-expert.md": {
+      "name": "ingest-expert",
+      "description": "\"Ingest Expert \u2014 daily-pipeline (ingest-expert)\"",
+      "tools": "\n  - read_file\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "analysis-expert.md": {
+      "name": "analysis-expert",
+      "description": "\"Analysis Expert \u2014 daily-pipeline (analysis-expert)\"",
+      "tools": "\n  - read_file\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "abstraction-expert.md": {
+      "name": "abstraction-expert",
+      "description": "\"Abstraction Expert \u2014 daily-pipeline (abstraction-expert)\"",
+      "tools": "\n  - read_file\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "integration-expert.md": {
+      "name": "integration-expert",
+      "description": "\"Integration Expert \u2014 daily-pipeline (integration-expert)\"",
+      "tools": "\n  - read_file\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "reporting-expert.md": {
+      "name": "reporting-expert",
+      "description": "\"Reporting Expert \u2014 daily-pipeline (reporting-expert)\"",
+      "tools": "\n  - read_file\n  - invoke_subagent",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    },
+    "content-enricher.md": {
+      "name": "content-enricher",
+      "description": "\"Content Enricher \u2014 daily-pipeline (content-enricher)\"",
+      "tools": "\n  - read_file\n  - edit_file\n  - write_file",
+      "subagent": "true",
+      "commandExecutionPolicy": "off"
+    }
+  },
+  "front_matter_baseline_version": 2,
+  "fence_baseline": {
+    "../skills/tool-python/SKILL.md": {
+      "key_api_surface": "98446aeef126997088239164244a7a350b2354dcf0ab94a6368fe23b9b02e2c6",
+      "tool_api_surface": "4adb86f367b3b181bd4347a04daaa243b54d099c6a51689cb5c2c5a4bea24367",
+      "verification": "84d53b2d74713e8afd957e8ddd482e4ee1eb0fb396c510af3b48715d8eff6125"
+    },
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "dedc40c47ded4431a2337e2d3240b54d0f3c000a3f86733f4e7b7ced99991d56",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "orchestrator.md": {
+      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
+      "authority_hierarchy": "e1acd54a5da95801fcd1806fadbe4c9f78add481fd015ea15440e70a72b2fe73",
+      "routing_table_rows": "73f3f814d23b83e0bdeb8be9152a3fe3e0e6165a76fbfb202f5ad5ebe691f8b6",
+      "update_compatibility_source_pack": "14e3cf0ea9be7230d6e34da789a9674b32b5a34f011d61202ef0a33a7af414d3",
+      "available_workflows": "6e2eb1a2a1c79ddaa3ee8425d9cda44a666957b15bd9a5869daf0badd4520abd"
+    },
+    "navigator.md": {
+      "invariant_core": "b8cc59358e894d91018192def09886af7146bc439ffd36cb49c5a99b2e404cd2",
+      "workstream_source_map": "0beb1528f5ecfdb474d632afc150b1e0dc9068303228242e5fd4cea2d77fdfee",
+      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
+      "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41"
+    },
+    "security.md": {
+      "security_authority": "22a76a0db3797893ea30a2e60814ab047622005077cbf6464100510187962d20",
+      "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87",
+      "security_rules_invariant": "129098305de4b924ae84da947a279803e6718bd41d6b78a5d23a89d019980bb8",
+      "threat_intelligence": "b02da22d1f19245950b2103fa4dc14b3bf8695121da29083796a86ac5896ec4a",
+      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029"
+    },
+    "code-hygiene.md": {
+      "content": "296c3311c4a5f85fcdd1b5e28f7aca820a62b5af7accb74d94f0ad10330af901"
+    },
+    "adversarial.md": {
+      "content": "92074dbe5e05b531d81611827227bdcb496d18aa29c87da5fbbb663a3b3d06b7"
+    },
+    "conflict-auditor.md": {
+      "invariant_core": "972c664416fb9f9607c9e5c498aa8a76c04edb39901c0a261bc280c0a0cbaeae",
+      "typed_handoff_audit": "0e97b3282dea91447c619717973a880e003b1b4c139c12a06509b5525200187b",
+      "behavioral_spec_cross_check": "d33518a32d59fa60e97f94e60df6934397e5e937e4716aea6a8e28f6fefbe597",
+      "memory_index_consultation": "d73e2eb4b3c7d5d30693d0f8f8d088d74ef4be6f0292e816083e774d29c563c2",
+      "conflict_log_format": "cd92ba0b8eea7b8542c1b5abc59ff266d34eb67b6335f71c0d54cc5ea5e418d7",
+      "authority_sources_list": "9e271506f8cb948c087e41a73a7ff875ee6b1253896df1d43d978a6c61d58ee8",
+      "rules": "ed329729e669d55a87dc7141d85fb4f7d60f1646efb28132b13a0e812b713080",
+      "handoff_payload_conflict_codes": "506c97de1dfef1269beed438b6055154cd3a439047084983f9ac0a80353b7b51",
+      "handoff_payload_codes": "38a1bcd36aa352b02b6d96b38af008454e46d34b558188c323241ef43c3f3e1a"
+    },
+    "conflict-resolution.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "decision_rules": "6ed8b9795d731795eb1100a28907ccb908424ab676ca1f24906b9cd9316cdbde",
+      "memory_index_consultation": "af806badbf723d7195157700cbb9a008de5324da1990498cfc6492d2b9ca17b9",
+      "dispositions": "d12052695b282e016720b3b33d002aebbc31ea58416e81b02de9d35cdcbdea03",
+      "rules": "b360ff31afdffda8d0af1928b7b76b60a38a5835fa537f08768f44dce39b61a8"
+    },
+    "cleanup.md": {
+      "content": "277e0efa1047b7d5b1eb1d39f6a56c4b5eafda1cd0c2e959ba8fcbed574e0fc2"
+    },
+    "agent-updater.md": {
+      "content": "5b8fa7d6ef52523a4161828f4c657cfed41e0e55567fe3d913189fefec1bbfb6"
+    },
+    "agent-refactor.md": {
+      "content": "5616cc70c2e51f85f988253f2fe35d1501ef5a26da6ec63fc29189d5dff4a521"
+    },
+    "repo-liaison.md": {
+      "purpose": "7ed196855e4155563c45c92dfc519b8227d35c77716663f35cb568f8a18cc95c",
+      "invariant_core": "0deff3d0809cbc336f8aff15cd6e7a584e9403a7164248b6f8348dfdc834a02d",
+      "protocols": "b5b49ebe1ef9959d0a670307bfca436c5974e1f7c3ecbca2443ad4280c1bed20",
+      "output_format": "92a7ecbd969c55a1ba9b02c7d56b9e23c4a65d486eeb6a0ae775690d3fbd6a46"
+    },
+    "git-operations.md": {
+      "content": "9816d0f12d3db5d23a2a4f73aefacafe4db51aa232e769a3f8467424bae3e543"
+    },
+    "work-summarizer.md": {
+      "content": "a722cf4714f5b173977265e18875cd59a3e31dc9a481af5641f925828659f19a"
+    },
+    "primary-producer.md": {
+      "content": "e00428e7ceb7dce1b63ee1fcc5fcefa06570ff02d28464f2c0fc9068c2f5e057"
+    },
+    "quality-auditor.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "defect_taxonomy": "e9468640170cbdc1e966b0c589f2d1e4926c1fde9ca792f49923fae80e903b79",
+      "memory_index_consultation": "f9040d9f95fdeec1cddaf21ba6a5764730ea3cf3590ab7d90d3aafe48bc84043",
+      "audit_protocol": "6f7dd04ad5bc4fdc90898a08269ca14eca4e0bd5826af0444d66debf313e1498",
+      "output_format": "4d2983fcb4a1bb09df289219928ea3844d56fed192f91098c702e458b5eb0e6e",
+      "boundary_rules": "91444ed2e3202780cdc752d5e4cefb5aea17e9d58c0d6dd6b009dcbf51e7f64c"
+    },
+    "technical-validator.md": {
+      "authority_sources_list": "9e271506f8cb948c087e41a73a7ff875ee6b1253896df1d43d978a6c61d58ee8",
+      "invariant_core": "7adfc511ccfd9b2a91c93a9a441afdc6b9650de80c17bfa4751125e09075621f",
+      "accuracy_rules": "cf7b9555eed3b39638fa1c1016f84caa590691686fdf6b47aeabc8ea8b2b0417",
+      "memory_index_consultation": "52ec6bf27003097b9c859c6f179946fd38b01fcb45a85f776398d22242442aa3",
+      "cross_reference_rules": "a98aee0f1402dd069e280347dd6eb751d7de27c4f05884aa43aebb4b484cd92e",
+      "output_format": "7bf8d1da76afa8db69ae4e2382d560767ef4c7a7831cc4d60f4917edc553272c",
+      "boundary_rules": "633e41e63ba35fde70c573320cc6ddbe6983a5b5644ad52a08dfd6a330768cda"
+    },
+    "reference-manager.md": {
+      "content": "e145a0fd34351370aa5708eb3004ee21f5392650262b94f21edbbb7b922875d7"
+    },
+    "output-compiler.md": {
+      "content": "beb8f5bfe348247d96695ff602f52c80ab0f711591467a0259ccd977b89e282a"
+    },
+    "references/ref-pytest-reference.md": {
+      "content": "38b0ffba6ebadf82533da707ad6d66f32c8c66ba5bfee7ba6b11c7f3d1d32b08"
+    },
+    "references/github-workflows-merge.reference.md": {
+      "content": "ae038bc226594b581d3d2b25ac021dcbbb1107617fa56ee36bd72b09f1f13c53"
+    },
+    "references/work-summary-spec.reference.md": {
+      "content": "96232231a1f7c6bedf5f88786a47ade3b083b9863a26df30049c8de946d6f1bc"
+    },
+    "references/work-summary-tooling.reference.md": {
+      "content": "f3656972717153a91dc1fb099d9af73f6d11aa9d616edc99a664c24b3f4d221d"
+    },
+    "references/work-summary-backfill.reference.md": {
+      "content": "85beab8b71a940f234400aa043a3bb135023d7045e57f28cf5c29fbad0444bfc"
+    },
+    "references/parallelization.reference.md": {
+      "content": "64bb176fc4d2e99f88972a4951bd4742a2de5c0b658dc47ac648d1ad65139445"
+    },
+    "references/instruction-authority.reference.md": {
+      "content": "96493ccf5575e239cd832857dccdeeeacdf13f7ce855d39a60ebddce447330e3"
+    },
+    "references/retrospective-remediation.reference.md": {
+      "content": "1a47fc3c2a5544efb33cf10df8674753d6b7f6b98370535698e8181e525f8539"
+    },
+    "references/cli-tool-discovery.reference.md": {
+      "content": "c26106b7fa028d1990b652a4fcafae23e2ba1576f6a6138f45dc393944a841db"
+    },
+    "references/skill-generation.reference.md": {
+      "content": "7e7e808e4452e215417aa6d135df8548dc719341c26700e6d94db0a18a7d9021"
+    },
+    "references/external-retrieval-quality-gate.reference.md": {
+      "content": "499ecf97122cb7f0ea4b22f4d0a218d35caacec2d5d7c4333aca48c2ac863bba"
+    },
+    "ingest-expert.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "c3ef982f33e133edf1f14c8b8f78f0da2650fe2260bf54be9fe3274d8ff7839c",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "analysis-expert.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "6470cc978fb565b986cffcb8f8a3e047a597dd192ebeddc7808cbe2c95596ffe",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "abstraction-expert.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "03228c73783a9598d642284b644c2325dd026c5d1106a47733d775f9d08e12c7",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "integration-expert.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "7d301e235d2b22cfd26d175eef66b4f492a3256b28aa9a61e37bd29c5041e12b",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "reporting-expert.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "a9c770ec8529d9055cd179cd104ff61f68b170aaab954ae8e1b959f116180ae7",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "../../AGENTS.md": {
+      "project_overview": "1034ce9c251a578608f6520f40e16454a4b4d27d4f07ec2f517b73366d556570",
+      "output_conventions": "33907f111fa60d357c8e223471ae8409cb6fc2b9f870ca318fb6fb8393cb81f4",
+      "agent_team": "019136e9dc8296f19cf500f580cf3b524bc4737f276cc5dc43088605a2056ce5",
+      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24",
+      "authority_hierarchy": "009decd4fc19fce472cfa63f619e0f642653d92ed49aec9354df5a50fed26541",
+      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
+      "constitutional_rules_baseline": "1a425daf225bbe84faec126be2e349013a38f100f230db3ec2ec40b394f7f142",
+      "governed_workspace_term": "7601a3d772c08e695ea8972579fd60e2d7c2326923218252297c75c2d457e2a7",
+      "source_repositories": "6dabebffdf2e2ca1ce573f895a098f440607b9e17601d7afb17eed71c96e1adf",
+      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
+      "github_management_rule": "75b73d6e301c13aaaec4229cc858a956dff7d0f45db269fe143ed488e6b3e943",
+      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
+      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
+      "antigravity_runtime": "94c5eecc83d92a7f60c9491eba11cccd75093aaef7b9d9f7d8c65062e31c9f39"
+    },
+    "SETUP-REQUIRED.md": {
+      "content": "d55c1be77e2d7ba1f5938c2db5db5ce19baf0732dd8baabc651db641b883b929"
+    },
+    "content-enricher.md": {
+      "content": "7e4bb12a90eae4f863abc04a63bb2c5f81d91424f7c9d67d23214321858c2233"
+    },
+    "references/pipeline-graph.md": {
+      "content": "d9cd1a654378ce2f7519d12fe4237de9513f912891860a034edd22019c3db72f"
+    }
+  }
+}

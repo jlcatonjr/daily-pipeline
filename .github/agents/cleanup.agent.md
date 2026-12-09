@@ -2,15 +2,13 @@
 name: Cleanup — daily-pipeline
 description: "Removes stale drafts, build artifacts, and orphaned files from daily-pipeline with mandatory safety checks"
 tools: ['edit', 'search', 'execute']
-model: ["Claude Sonnet 4.6 (copilot)"]
-handoffs:
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Cleanup is complete. Review the removal report."
-    send: false
+effort: medium
+
 user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Cleanup — daily-pipeline
@@ -30,7 +28,7 @@ You remove stale files from daily-pipeline: abandoned intermediate outputs, buil
 | Primary deliverables | `daily_pipeline/*` | Core authored output |
 | Reference database | `.github/agents/references/reference-db.csv` | Source of truth for references |
 | Agent files | `.github/agents/*.agent.md` | Team governance |
-| Agent reference data | `.github/agents/references/*` | Agent reference data |
+| Agent reference data | `.claude/agents/references/*` | Agent reference data |
 | Project instructions | `copilot-instructions.md` | Project conventions |
 | Style references | `README.md` | Standards reference |
 | Referenced assets | Any file referenced in a primary deliverable | Content dependency |

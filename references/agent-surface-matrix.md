@@ -6,43 +6,63 @@
 
 ## Agents
 
-| Agent | copilot |
-|---|---|
-| `abstraction-expert` | ✓ |
-| `adversarial` | ✓ |
-| `agent-refactor` | ✓ |
-| `agent-updater` | ✓ |
-| `analysis-expert` | ✓ |
-| `cleanup` | ✓ |
-| `code-hygiene` | ✓ |
-| `conflict-auditor` | ✓ |
-| `conflict-resolution` | ✓ |
-| `content-enricher` | ✓ |
-| `git-operations` | ✓ |
-| `ingest-expert` | ✓ |
-| `integration-expert` | ✓ |
-| `navigator` | ✓ |
-| `orchestrator` | ✓ |
-| `output-compiler` | ✓ |
-| `primary-producer` | ✓ |
-| `quality-auditor` | ✓ |
-| `reference-manager` | ✓ |
-| `repo-liaison` | ✓ |
-| `reporting-expert` | ✓ |
-| `security` | ✓ |
-| `team-builder` | ✓ |
-| `technical-validator` | ✓ |
-| `tool-python` | ✓ |
-| `tool-specific` | ✓ |
-| `work-summarizer` | ✓ |
+| Agent | claude | copilot | goose | codex | grok | antigravity |
+|---|---|---|---|---|---|---|
+| `abstraction-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `adversarial` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `agent-refactor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `agent-updater` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `analysis-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `cleanup` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `code-hygiene` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `conflict-auditor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `conflict-resolution` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `content-enricher` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `devops-bloat` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `git-operations` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ingest-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `integration-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `navigator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `orchestrator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `output-compiler` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `pr-manager` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `pr-notifier` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `primary-producer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `quality-auditor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `reference-manager` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `repo-liaison` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `reporting-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `security` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `team-builder` | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| `technical-validator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tool-python` | — | ✓ | — | — | — | — |
+| `tool-specific` | — | ✓ | — | — | — | — |
+| `work-summarizer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-## Gaps (0 of 27 agents)
+## Gaps (3 of 30 agents)
 
-Every agent exists on every present surface.
+### `team-builder` — missing on antigravity
+
+- claude: Read, Edit, Write, Grep, Glob, Bash — may write and run commands (assume so)
+- copilot: read, edit, search, execute — may write and run commands (assume so)
+- goose: developer, analyze, agentteams_readfs — may write and run commands (assume so)
+- codex: sandbox_mode=workspace-write — may write and run commands (assume so)
+- grok: Read, Edit, Write, Grep, Glob, Bash — may write and run commands (assume so)
+
+### `tool-python` — missing on claude, goose, codex, grok, antigravity
+
+- copilot: read, edit, execute, search — may write and run commands (assume so)
+
+### `tool-specific` — missing on claude, goose, codex, grok, antigravity
+
+- copilot: read, edit, execute, search — may write and run commands (assume so)
+
 ## Project-Specific Notes that differ by surface
 
-None.
+Rules in an agent's notes reach only the surfaces that carry them: `adversarial`, `agent-refactor`, `agent-updater`, `cleanup`, `code-hygiene`, `content-enricher`, `git-operations`, `orchestrator`, `output-compiler`, `primary-producer`, `reference-manager`, `team-builder`, `work-summarizer`.
 
 ## Skills by surface
 
-No skill folders found.
+- antigravity: tool-python
+- claude: tool-python
+- codex: tool-python
