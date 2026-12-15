@@ -1,11 +1,11 @@
 {
   "artifact_type": "delivery-receipt",
   "receipt_schema_version": "1.0",
-  "delivered_at": "2026-12-07T02:18:04Z",
+  "delivered_at": "2026-12-15T17:32:40Z",
   "project_name": "daily-pipeline",
   "framework": "copilot-vscode",
-  "manifest_fingerprint": "1fcb244405b7fc0f",
-  "fingerprint_algo_version": 1,
+  "manifest_fingerprint": "33f1c154afc0c64c",
+  "fingerprint_algo_version": 2,
   "output_dir": ".github/agents",
-  "agentteams_version": "1.4.0"
+  "agentteams_version": "1.6.0"
 }
